@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0">
+    <meta name="description" content="Kalkulator saintifik multi-mode dengan desain modern untuk mobile">
+    <title>CalcPro — Scientific Calculator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app" id="app">
+        <!-- Header -->
+        <div class="header" id="header">
+            <span class="header-title" id="header-title">Basic</span>
+            <div class="header-right">
+                <div class="header-badge" id="header-badge">RAD</div>
+                <button class="ai-header-btn" id="ai-fab" title="AI Assistant">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5L12 3z" />
+                        <path d="M19 14l1 3 3 1-3 1-1 3-1-3-3-1 3-1 1-3z" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Display Area (Shared) -->
+        <div class="display" id="display">
+            <div class="display-expression" id="expression"></div>
+            <div class="display-result" id="result">0</div>
+        </div>
+
+        <!-- ═══════════════════════════════════════════ -->
+        <!-- MODE: Basic Arithmetic -->
+        <!-- ═══════════════════════════════════════════ -->
+        <div class="mode-panel active" id="mode-basic" data-mode="basic">
+            <div class="keypad keypad-basic" id="keypad-basic">
+                <button class="btn btn-function" data-action="clear">AC</button>
+                <button class="btn btn-function" data-action="negate">⁺∕₋</button>
+                <button class="btn btn-function" data-action="percent">%</button>
+                <button class="btn btn-operator" data-action="operator" data-value="÷">÷</button>
+
+                <button class="btn btn-number" data-action="number" data-value="7">7</button>
+                <button class="btn btn-number" data-action="number" data-value="8">8</button>
+                <button class="btn btn-number" data-action="number" data-value="9">9</button>
+                <button class="btn btn-operator" data-action="operator" data-value="×">×</button>
+
+                <button class="btn btn-number" data-action="number" data-value="4">4</button>
+                <button class="btn btn-number" data-action="number" data-value="5">5</button>
+                <button class="btn btn-number" data-action="number" data-value="6">6</button>
+                <button class="btn btn-operator" data-action="operator" data-value="−">−</button>
+
+                <button class="btn btn-number" data-action="number" data-value="1">1</button>
+                <button class="btn btn-number" data-action="number" data-value="2">2</button>
+                <button class="btn btn-number" data-action="number" data-value="3">3</button>
+                <button class="btn btn-operator" data-action="operator" data-value="+">+</button>
+
+                <button class="btn btn-number btn-wide" data-action="number" data-value="0">0</button>
+                <button class="btn btn-number" data-action="decimal">.</button>
+                <button class="btn btn-equals" data-action="equals">=</button>
+            </div>
+        </div>
+
+        <!-- ═══════════════════════════════════════════ -->
+        <!-- MODE: Scientific -->
+        <!-- ═══════════════════════════════════════════ -->
+        <div class="mode-panel" id="mode-scientific" data-mode="scientific">
+            <div class="sci-extra" id="sci-extra">
+                <button class="btn btn-sci" data-action="sci-fn" data-value="sin">sin</button>
+                <button class="btn btn-sci" data-action="sci-fn" data-value="cos">cos</button>
+                <button class="btn btn-sci" data-action="sci-fn" data-value="tan">tan</button>
+                <button class="btn btn-sci" data-action="sci-fn" data-value="ln">ln</button>
+                <button class="btn btn-sci" data-action="sci-fn" data-value="log">log</button>
+
+                <button class="btn btn-sci" data-action="sci-fn" data-value="asin">sin⁻¹</button>
+                <button class="btn btn-sci" data-action="sci-fn" data-value="acos">cos⁻¹</button>
+                <button class="btn btn-sci" data-action="sci-fn" data-value="atan">tan⁻¹</button>
+                <button class="btn btn-sci" data-action="sci-fn" data-value="sqrt">√x</button>
+                <button class="btn btn-sci" data-action="sci-fn" data-value="cbrt">³√x</button>
+
+                <button class="btn btn-sci" data-action="sci-fn" data-value="square">x²</button>
+                <button class="btn btn-sci" data-action="sci-fn" data-value="cube">x³</button>
+                <button class="btn btn-sci" data-action="sci-fn" data-value="exp">eˣ</button>
+                <button class="btn btn-sci" data-action="sci-fn" data-value="pow10">10ˣ</button>
+                <button class="btn btn-sci" data-action="sci-fn" data-value="fact">n!</button>
+
+                <button class="btn btn-sci" data-action="sci-fn" data-value="abs">|x|</button>
+                <button class="btn btn-sci" data-action="sci-fn" data-value="floor">⌊x⌋</button>
+                <button class="btn btn-sci" data-action="sci-fn" data-value="ceil">⌈x⌉</button>
+                <button class="btn btn-sci" data-action="sci-const" data-value="pi">π</button>
+                <button class="btn btn-sci" data-action="sci-const" data-value="e">e</button>
+            </div>
+            <div class="keypad keypad-sci" id="keypad-sci">
+                <button class="btn btn-function" data-action="clear">AC</button>
+                <button class="btn btn-function" data-action="toggle-angle" id="btn-angle">RAD</button>
+                <button class="btn btn-function" data-action="backspace">⌫</button>
+                <button class="btn btn-operator" data-action="operator" data-value="÷">÷</button>
+
+                <button class="btn btn-number" data-action="number" data-value="7">7</button>
+                <button class="btn btn-number" data-action="number" data-value="8">8</button>
+                <button class="btn btn-number" data-action="number" data-value="9">9</button>
+                <button class="btn btn-operator" data-action="operator" data-value="×">×</button>
+
+                <button class="btn btn-number" data-action="number" data-value="4">4</button>
+                <button class="btn btn-number" data-action="number" data-value="5">5</button>
+                <button class="btn btn-number" data-action="number" data-value="6">6</button>
+                <button class="btn btn-operator" data-action="operator" data-value="−">−</button>
+
+                <button class="btn btn-number" data-action="number" data-value="1">1</button>
+                <button class="btn btn-number" data-action="number" data-value="2">2</button>
+                <button class="btn btn-number" data-action="number" data-value="3">3</button>
+                <button class="btn btn-operator" data-action="operator" data-value="+">+</button>
+
+                <button class="btn btn-number btn-wide" data-action="number" data-value="0">0</button>
+                <button class="btn btn-number" data-action="decimal">.</button>
+                <button class="btn btn-equals" data-action="equals">=</button>
+            </div>
+        </div>
+
+        <!-- ═══════════════════════════════════════════ -->
+        <!-- MODE: Calculus & Equations -->
+        <!-- ═══════════════════════════════════════════ -->
+        <div class="mode-panel" id="mode-calculus" data-mode="calculus">
+            <div class="calc-content" id="calc-content">
+                <!-- Sub-tabs -->
+                <div class="sub-tabs" id="calc-subtabs">
+                    <button class="sub-tab active" data-subtab="derivative">Derivative</button>
+                    <button class="sub-tab" data-subtab="integral">Integral</button>
+                    <button class="sub-tab" data-subtab="equation">Equation</button>
+                </div>
+
+                <!-- Derivative -->
+                <div class="sub-panel active" id="sub-derivative">
+                    <div class="form-group">
+                        <label class="form-label">f(x) =</label>
+                        <input type="text" class="form-input" id="deriv-expr" placeholder="e.g. x^3 + 2*x^2 - 5*x + 3"
+                            spellcheck="false">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Variable</label>
+                        <input type="text" class="form-input form-input-sm" id="deriv-var" value="x" spellcheck="false">
+                    </div>
+                    <button class="btn-action" id="btn-derive">
+                        <span>Calculate Derivative</span>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7" />
+                        </svg>
+                    </button>
+                    <div class="result-card" id="deriv-result"></div>
+                </div>
+
+                <!-- Integral -->
+                <div class="sub-panel" id="sub-integral">
+                    <div class="form-group">
+                        <label class="form-label">f(x) =</label>
+                        <input type="text" class="form-input" id="integral-expr" placeholder="e.g. x^2 + 3*x"
+                            spellcheck="false">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">a (lower)</label>
+                            <input type="number" class="form-input" id="integral-a" placeholder="0">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">b (upper)</label>
+                            <input type="number" class="form-input" id="integral-b" placeholder="1">
+                        </div>
+                    </div>
+                    <button class="btn-action" id="btn-integrate">
+                        <span>Calculate Integral</span>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7" />
+                        </svg>
+                    </button>
+                    <div class="result-card" id="integral-result"></div>
+                </div>
+
+                <!-- Equation Solver -->
+                <div class="sub-panel" id="sub-equation">
+                    <div class="sub-tabs sub-tabs-inner" id="eq-type-tabs">
+                        <button class="sub-tab active" data-eqtype="linear">Linear</button>
+                        <button class="sub-tab" data-eqtype="quadratic">Quadratic</button>
+                    </div>
+
+                    <div class="eq-panel active" id="eq-linear">
+                        <p class="form-hint">Solve: ax + b = 0</p>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">a</label>
+                                <input type="number" class="form-input" id="lin-a" placeholder="1">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">b</label>
+                                <input type="number" class="form-input" id="lin-b" placeholder="0">
+                            </div>
+                        </div>
+                        <button class="btn-action" id="btn-solve-linear">
+                            <span>Solve</span>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M5 12h14M12 5l7 7-7 7" />
+                            </svg>
+                        </button>
+                        <div class="result-card" id="linear-result"></div>
+                    </div>
+
+                    <div class="eq-panel" id="eq-quadratic">
+                        <p class="form-hint">Solve: ax² + bx + c = 0</p>
+                        <div class="form-row form-row-3">
+                            <div class="form-group">
+                                <label class="form-label">a</label>
+                                <input type="number" class="form-input" id="quad-a" placeholder="1">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">b</label>
+                                <input type="number" class="form-input" id="quad-b" placeholder="0">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">c</label>
+                                <input type="number" class="form-input" id="quad-c" placeholder="0">
+                            </div>
+                        </div>
+                        <button class="btn-action" id="btn-solve-quad">
+                            <span>Solve</span>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M5 12h14M12 5l7 7-7 7" />
+                            </svg>
+                        </button>
+                        <div class="result-card" id="quad-result"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══════════════════════════════════════════ -->
+        <!-- MODE: Matrix & Vector -->
+        <!-- ═══════════════════════════════════════════ -->
+        <div class="mode-panel" id="mode-matrix" data-mode="matrix">
+            <div class="matrix-content" id="matrix-content">
+                <div class="sub-tabs" id="matrix-subtabs">
+                    <button class="sub-tab active" data-subtab="mat-ops">Matrix</button>
+                    <button class="sub-tab" data-subtab="vec-ops">Vector</button>
+                </div>
+
+                <!-- Matrix Operations -->
+                <div class="sub-panel active" id="sub-mat-ops">
+                    <div class="matrix-controls">
+                        <label class="form-label">Size</label>
+                        <div class="size-selector">
+                            <button class="size-btn active" data-size="2">2×2</button>
+                            <button class="size-btn" data-size="3">3×3</button>
+                            <button class="size-btn" data-size="4">4×4</button>
+                        </div>
+                    </div>
+
+                    <div class="matrix-label">Matrix A</div>
+                    <div class="matrix-grid" id="matrix-a-grid"></div>
+
+                    <div class="matrix-label" id="matrix-b-label" style="display:none;">Matrix B</div>
+                    <div class="matrix-grid" id="matrix-b-grid" style="display:none;"></div>
+
+                    <div class="matrix-ops-bar">
+                        <button class="btn-mat-op" data-op="det">Det</button>
+                        <button class="btn-mat-op" data-op="transpose">Tᵀ</button>
+                        <button class="btn-mat-op" data-op="inverse">A⁻¹</button>
+                        <button class="btn-mat-op" data-op="multiply">A×B</button>
+                        <button class="btn-mat-op" data-op="eigen">Eigen</button>
+                    </div>
+
+                    <div class="result-card" id="matrix-result"></div>
+                </div>
+
+                <!-- Vector Operations -->
+                <div class="sub-panel" id="sub-vec-ops">
+                    <div class="form-group">
+                        <label class="form-label">Vector A (comma separated)</label>
+                        <input type="text" class="form-input" id="vec-a" placeholder="e.g. 1, 2, 3" spellcheck="false">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Vector B (comma separated)</label>
+                        <input type="text" class="form-input" id="vec-b" placeholder="e.g. 4, 5, 6" spellcheck="false">
+                    </div>
+                    <div class="matrix-ops-bar">
+                        <button class="btn-mat-op" data-op="dot">Dot</button>
+                        <button class="btn-mat-op" data-op="cross">Cross</button>
+                        <button class="btn-mat-op" data-op="magnitude">|A|</button>
+                        <button class="btn-mat-op" data-op="add-vec">A+B</button>
+                    </div>
+                    <div class="result-card" id="vector-result"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══════════════════════════════════════════ -->
+        <!-- MODE: Converter & Complex -->
+        <!-- ═══════════════════════════════════════════ -->
+        <div class="mode-panel" id="mode-converter" data-mode="converter">
+            <div class="conv-content" id="conv-content">
+                <div class="sub-tabs" id="conv-subtabs">
+                    <button class="sub-tab active" data-subtab="unit-conv">Units</button>
+                    <button class="sub-tab" data-subtab="base-conv">Base</button>
+                    <button class="sub-tab" data-subtab="complex-conv">Complex</button>
+                </div>
+
+                <!-- Unit Conversion -->
+                <div class="sub-panel active" id="sub-unit-conv">
+                    <div class="form-group">
+                        <label class="form-label">Category</label>
+                        <select class="form-select" id="unit-category">
+                            <option value="length">Length</option>
+                            <option value="weight">Weight</option>
+                            <option value="temperature">Temperature</option>
+                            <option value="volume">Volume</option>
+                            <option value="speed">Speed</option>
+                            <option value="time">Time</option>
+                            <option value="data">Data</option>
+                        </select>
+                    </div>
+                    <div class="conv-fields">
+                        <div class="conv-field">
+                            <input type="number" class="form-input conv-input" id="conv-from-val" placeholder="0">
+                            <select class="form-select conv-select" id="conv-from-unit"></select>
+                        </div>
+                        <div class="conv-arrow">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M7 16l5-5 5 5M7 8l5 5 5-5" />
+                            </svg>
+                        </div>
+                        <div class="conv-field">
+                            <input type="number" class="form-input conv-input" id="conv-to-val" placeholder="0"
+                                readonly>
+                            <select class="form-select conv-select" id="conv-to-unit"></select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Base Conversion -->
+                <div class="sub-panel" id="sub-base-conv">
+                    <div class="form-group">
+                        <label class="form-label">Input</label>
+                        <input type="text" class="form-input" id="base-input" placeholder="Enter number"
+                            spellcheck="false">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">From Base</label>
+                        <div class="base-selector" id="base-from-sel">
+                            <button class="base-btn active" data-base="10">DEC</button>
+                            <button class="base-btn" data-base="2">BIN</button>
+                            <button class="base-btn" data-base="8">OCT</button>
+                            <button class="base-btn" data-base="16">HEX</button>
+                        </div>
+                    </div>
+                    <div class="base-results" id="base-results">
+                        <div class="base-result-item">
+                            <span class="base-label">DEC</span>
+                            <span class="base-value" id="base-dec">0</span>
+                        </div>
+                        <div class="base-result-item">
+                            <span class="base-label">BIN</span>
+                            <span class="base-value" id="base-bin">0</span>
+                        </div>
+                        <div class="base-result-item">
+                            <span class="base-label">OCT</span>
+                            <span class="base-value" id="base-oct">0</span>
+                        </div>
+                        <div class="base-result-item">
+                            <span class="base-label">HEX</span>
+                            <span class="base-value" id="base-hex">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Complex Numbers -->
+                <div class="sub-panel" id="sub-complex-conv">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Real (a)</label>
+                            <input type="number" class="form-input" id="complex-a" placeholder="0">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Imag (b)</label>
+                            <input type="number" class="form-input" id="complex-b" placeholder="0">
+                        </div>
+                    </div>
+                    <p class="form-hint">z = a + bi</p>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Real 2 (c)</label>
+                            <input type="number" class="form-input" id="complex-c" placeholder="0">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Imag 2 (d)</label>
+                            <input type="number" class="form-input" id="complex-d" placeholder="0">
+                        </div>
+                    </div>
+                    <p class="form-hint">w = c + di</p>
+                    <div class="matrix-ops-bar">
+                        <button class="btn-mat-op" data-op="c-add">z+w</button>
+                        <button class="btn-mat-op" data-op="c-mul">z×w</button>
+                        <button class="btn-mat-op" data-op="c-mod">|z|</button>
+                        <button class="btn-mat-op" data-op="c-conj">z̄</button>
+                        <button class="btn-mat-op" data-op="c-polar">Polar</button>
+                    </div>
+                    <div class="result-card" id="complex-result"></div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- ═══════════════════════════════════════════ -->
+        <!-- Bottom Navigation -->
+        <!-- ═══════════════════════════════════════════ -->
+        <nav class="bottom-nav" id="bottom-nav">
+            <button class="nav-item active" data-mode="basic" id="nav-basic">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <rect x="4" y="4" width="16" height="16" rx="2" />
+                    <line x1="8" y1="12" x2="16" y2="12" />
+                    <line x1="12" y1="8" x2="12" y2="16" />
+                </svg>
+                <span class="nav-label">Basic</span>
+            </button>
+            <button class="nav-item" data-mode="scientific" id="nav-scientific">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <circle cx="12" cy="12" r="8" />
+                    <path d="M12 4a14.5 14.5 0 0 1 0 16M12 4a14.5 14.5 0 0 0 0 16M4 12h16" />
+                </svg>
+                <span class="nav-label">Scientific</span>
+            </button>
+            <button class="nav-item" data-mode="calculus" id="nav-calculus">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M4 20C4 20 8 4 12 4C16 4 20 20 20 20" />
+                    <line x1="6" y1="14" x2="18" y2="14" />
+                </svg>
+                <span class="nav-label">Calculus</span>
+            </button>
+            <button class="nav-item" data-mode="matrix" id="nav-matrix">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <rect x="3" y="3" width="7" height="7" rx="1" />
+                    <rect x="14" y="3" width="7" height="7" rx="1" />
+                    <rect x="3" y="14" width="7" height="7" rx="1" />
+                    <rect x="14" y="14" width="7" height="7" rx="1" />
+                </svg>
+                <span class="nav-label">Matrix</span>
+            </button>
+            <button class="nav-item" data-mode="converter" id="nav-converter">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <polyline points="17 1 21 5 17 9" />
+                    <path d="M3 11V9a4 4 0 0 1 4-4h14" />
+                    <polyline points="7 23 3 19 7 15" />
+                    <path d="M21 13v2a4 4 0 0 1-4 4H3" />
+                </svg>
+                <span class="nav-label">Convert</span>
+            </button>
+        </nav>
+
+        <!-- ═══════════════════════════════════════════ -->
+        <!-- AI Bottom Sheet & Modals -->
+        <!-- ═══════════════════════════════════════════ -->
+        <div class="ai-overlay" id="ai-overlay"></div>
+        <div class="ai-sheet" id="ai-sheet">
+            <div class="ai-sheet-header">
+                <div class="ai-sheet-title">✨ AI Assistant</div>
+                <button class="ai-close-btn" id="ai-close">×</button>
+            </div>
+            <div class="ai-chat-area" id="ai-chat-area">
+                <div class="ai-message ai-bot">
+                    Halo! Saya asisten AI super pintar Anda. Ada hitungan rumit atau soal matematika cerita yang ingin
+                    saya pecahkan?
+                </div>
+            </div>
+            <div class="ai-input-area">
+                <textarea id="ai-input" placeholder="Ketik soal atau rumus di sini..." rows="1"></textarea>
+                <button class="ai-send-btn" id="ai-send">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="22" y1="2" x2="11" y2="13"></line>
+                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                    </svg>
+                </button>
+            </div>
+            <div class="ai-settings-bar">
+                <button id="ai-settings-btn" class="ai-text-btn">Pengaturan API Key</button>
+            </div>
+        </div>
+
+        <!-- API Key Modal -->
+        <div class="modal-overlay" id="api-modal-overlay"></div>
+        <div class="modal-card" id="api-modal">
+            <h3 class="modal-title">Konfigurasi Gemini AI</h3>
+            <p class="modal-desc">Fitur ini membutuhkan API Key Gemini (gratis) untuk beroperasi di browser Anda.</p>
+            <input type="password" id="api-key-input" class="modal-input"
+                placeholder="Masukkan Gemini API Key (AIzaSy...)">
+            <div class="modal-actions">
+                <a href="https://aistudio.google.com/app/apikey" target="_blank" class="modal-link">Dapatkan API Key</a>
+                <div>
+                    <button class="modal-btn secondary" id="api-cancel">Batal</button>
+                    <button class="modal-btn primary" id="api-save">Simpan</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Math.js Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/13.2.0/math.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+    <!-- App Scripts -->
+    <script src="modes/basic.js"></script>
+    <script src="modes/scientific.js"></script>
+    <script src="modes/calculus.js"></script>
+    <script src="modes/matrix.js"></script>
+    <script src="modes/converter.js"></script>
+    <script src="modes/ai_solver.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
